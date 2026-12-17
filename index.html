@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>왕성교회 공간 예약</title>
+<!-- 홈 화면 아이콘 (아이폰: apple-touch-icon / 안드로이드: manifest) -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="공간예약">
+<meta name="theme-color" content="#0A58A8">
+<meta property="og:title" content="왕성교회 공간 예약">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:linear-gradient(150deg,#073B7A,#0A58A8 55%,#1E9BD7);color:#fff;text-align:center;word-break:keep-all}
+.box{padding:24px;max-width:420px}
+img{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+h1{font-size:26px;margin:16px 0 6px}
+p{opacity:.9;line-height:1.6;margin:0 0 20px}
+a.btn{display:block;background:#fff;color:#0A58A8;font-weight:700;font-size:18px;padding:16px;border-radius:14px;text-decoration:none}
+.tip{font-size:14px;opacity:.85;margin-top:18px;background:rgba(255,255,255,.12);border-radius:12px;padding:12px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="apple-touch-icon.png" alt="왕성교회 로고">
+  <h1>왕성교회 공간 예약</h1>
+  <p>아래 버튼을 누르면 예약 화면이 열립니다.</p>
+  <a class="btn" id="go" href="https://sites.google.com/wangsung.org/wsroom">공간 예약 열기</a>
+  <div class="tip">아이폰: 아래 <b>공유 버튼(네모에 위쪽 화살표)</b> → <b>홈 화면에 추가</b><br>안드로이드: 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b><br>이 화면에서 추가해야 교회 로고 아이콘이 생깁니다.</div>
+</div>
+<script>
+// 홈 화면 아이콘으로 열었을 때는 바로 예약 화면으로 이동
+var TARGET = document.getElementById('go').href;
+var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || /[?&]app=1/.test(location.search);
+if (standalone) location.replace(TARGET);
+</script>
+</body>
+</html>
